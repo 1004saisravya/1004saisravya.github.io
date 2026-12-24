@@ -7,7 +7,7 @@
 <meta name="description" content="Software, AI and Salesforce. MS Computer Science, University of Georgia.">
 <style>
 :root{--bg:#fbfaf8;--card:#fff;--text:#1d2430;--muted:#5d6675;--accent:#0f6b63;--line:#e5e2dc}
-@media (prefers-color-scheme:dark){:root{--bg:#11151b;--card:#181e26;--text:#e8ebf0;--muted:#a0a9b8;--accent:#5cc9bc;--line:#2a323d}}
+html[data-theme=dark]{--bg:#11151b;--card:#181e26;--text:#e8ebf0;--muted:#a0a9b8;--accent:#5cc9bc;--line:#2a323d}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -29,29 +29,55 @@ section{padding:44px 0;border-top:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0}
 .tags li{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:.82rem}
 .job{margin-bottom:28px} .job ul{padding-left:20px}
+#theme{margin-left:auto;background:none;border:1px solid var(--line);border-radius:20px;color:var(--text);padding:2px 14px;cursor:pointer;font:inherit}
+header{display:flex;flex-wrap:wrap-reverse;gap:32px;align-items:center;justify-content:space-between}
+header .intro{flex:1 1 320px}
+#photo{width:210px;height:210px;margin:0;border:4px solid var(--accent)}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:2px 14px;font-size:.85rem;margin-bottom:16px}
+.role{font-size:1.2rem;margin:8px 0}
+.btn.main{background:var(--accent);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.stats b{display:block;font-size:1.8rem;color:var(--accent)}
+.num{color:var(--accent);font-weight:700;font-size:.85rem}
+.job{border-left:3px solid var(--accent);padding-left:18px}
+.card{transition:transform .2s,border-color .2s} .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
 footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><a href="#about">About</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#projects">Projects</a><a href="#skills">Tools</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme" type="button">Dark / Light</button></div></nav>
 <main class="wrap">
 <header>
-<img id="photo" src="photo.jpg" alt="Photo of Venkata Sravya Maram" onerror="this.remove()">
+<div class="intro">
+<span class="badge">Available for full-time roles</span>
 <h1>Venkata Sravya Maram</h1>
-<p>Software Engineering · AI &amp; LLMs · Salesforce (Platform Developer I)</p>
-<p class="meta">Athens, Georgia · Open to full-time roles</p>
-<div class="btns"><a class="btn" href="mailto:sravya7822@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/v-sravya-maram-36b3721a7/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/1004saisravya" target="_blank" rel="noopener">GitHub</a></div>
+<p class="role">Software Engineer · AI &amp; LLMs · Salesforce</p>
+<p class="meta">I build practical, reliable applications and automate business processes. Athens, Georgia.</p>
+<div class="btns"><a class="btn main" href="#projects">View Projects</a><a class="btn" id="resume" href="resume.pdf" target="_blank" hidden>Resume</a><a class="btn" href="#contact">Get in Touch</a></div>
+</div>
+<img id="photo" src="photo.jpg" alt="Photo of Venkata Sravya Maram" onerror="this.remove()">
 </header>
-<section id="about"><h2>About</h2><p>I recently completed my MS in Computer Science at the University of Georgia. I have experience in Salesforce development, web applications and release automation, and a focus on AI and large language models. I enjoy turning requirements into practical, reliable solutions.</p></section>
+<section id="about"><h2>About</h2><div class="stats"><div><b>15+</b>applications delivered</div><div><b>3</b>internships</div><div><b>4</b>certifications</div><div><b>MS</b>Computer Science, UGA</div></div><p>I recently completed my MS in Computer Science at the University of Georgia. I have experience in Salesforce development, web applications and release automation, and a focus on AI and large language models. I enjoy turning requirements into practical, reliable solutions.</p></section>
 <section id="experience"><h2>Experience</h2><div class="job"><h3>Innovation &amp; Automation Summer Intern · Smurfit Westrock</h3><p class="meta">May – Aug 2026 · Atlanta, GA</p><ul><li>Developed Salesforce dashboards for operational reporting</li><li>Gathered requirements and designed an AI-powered assistant</li><li>Improved system uptime by 15% using log analysis and user feedback</li></ul></div><div class="job"><h3>Packaged App Development Associate · Accenture</h3><p class="meta">Dec 2022 – Jul 2024 · Bengaluru, India</p><ul><li>Delivered 15+ packaged applications, improving client process efficiency by 30%</li><li>Reduced manual effort by 40% through workflow automation</li><li>Implemented CI/CD with Bitbucket and supported releases with Copado</li></ul></div><div class="job"><h3>Salesforce Developer Intern · SmartInternz</h3><p class="meta">Jul – Sep 2022</p><ul><li>Built 5 custom Lightning Components</li><li>Automated business processes with Apex triggers and workflows</li></ul></div><div class="job"><h3>Web Application Developer Intern · MANAC Infotech</h3><p class="meta">Mar – Jun 2021 · Hyderabad, India</p><ul><li>Built 3 responsive web apps with React and Node.js</li><li>Reduced API response times by 30%</li></ul></div></section>
-<section id="projects"><h2>Projects</h2><div class="grid"><article class="card"><h3>LLM-Based Equation Discovery</h3><p class="meta">MS thesis · University of Georgia</p><p>Studied whether large language models discover equations from noisy data or mainly recall known ones.</p><ul class="tags"><li>Python</li><li>LLMs</li><li>NumPy</li><li>SciPy</li></ul></article><article class="card"><h3>Wikipedia W-Shingling</h3><p class="meta">Two-member course project · CSCI 8790</p><p>Measures how Wikipedia city pages change over time using W-shingling, λ-min sketching and Jaccard similarity.</p><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li></ul><a href="https://github.com/1004saisravya/Wikipedia_W-Shingling_CSCI-8790" target="_blank" rel="noopener">View on GitHub →</a></article><article class="card"><h3>RentEase</h3><p class="meta">Group course project · Frontend</p><p>Property rental web app. I built the frontend pages, form validation and booking calculation.</p><ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Thymeleaf</li></ul></article><article class="card"><h3>Women Safety Device Using LoRa</h3><p class="meta">BE final-year team project · 2022</p><p>Prototype that raises an emergency alert at the press of a button.</p><ul class="tags"><li>Arduino</li><li>LoRa</li><li>GSM</li><li>GPS</li></ul></article></div></section>
+<section id="certifications"><h2>Certifications</h2><div class="grid"><div class="card"><h3>Salesforce Certified Platform Developer I</h3><p class="meta">Salesforce</p></div><div class="card"><h3>Introduction to Large Language Models</h3></div><div class="card"><h3>Introduction to Data Science in Python</h3></div><div class="card"><h3>Programming for Everybody (Python)</h3></div></div></section>
+<section id="projects"><h2>Projects</h2><div class="grid"><article class="card"><span class="num">01</span><h3>LLM-Based Equation Discovery</h3><p class="meta">MS thesis · University of Georgia</p><p>Studied whether large language models discover equations from noisy data or mainly recall known ones.</p><ul class="tags"><li>Python</li><li>LLMs</li><li>NumPy</li><li>SciPy</li></ul><a href="https://github.com/1004saisravya/Constrained-LLM-Based-Equation-Discovery" target="_blank" rel="noopener">View on GitHub →</a></article><article class="card"><span class="num">02</span><h3>Wikipedia W-Shingling</h3><p class="meta">Two-member course project · CSCI 8790</p><p>Measures how Wikipedia city pages change over time using W-shingling, λ-min sketching and Jaccard similarity.</p><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li></ul><a href="https://github.com/1004saisravya/Wikipedia_W-Shingling_CSCI-8790" target="_blank" rel="noopener">View on GitHub →</a></article><article class="card"><span class="num">03</span><h3>RentEase</h3><p class="meta">Group course project · Frontend</p><p>Property rental web app. I built the frontend pages, form validation and booking calculation.</p><ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Thymeleaf</li></ul></article><article class="card"><span class="num">04</span><h3>Women Safety Device Using LoRa</h3><p class="meta">BE final-year team project · 2022</p><p>Prototype that raises an emergency alert at the press of a button.</p><ul class="tags"><li>Arduino</li><li>LoRa</li><li>GSM</li><li>GPS</li></ul><a href="https://github.com/1004saisravya/Women-Safety-Device-LoRa" target="_blank" rel="noopener">View on GitHub →</a></article></div></section>
 <section id="skills"><h2>Skills</h2><div class="grid"><div class="card"><h3>Salesforce</h3><ul class="tags"><li>Apex</li><li>Lightning Components</li><li>SOQL</li><li>Data Modeling</li></ul></div><div class="card"><h3>AI &amp; Data</h3><ul class="tags"><li>Python</li><li>LLMs</li><li>Prompt Engineering</li><li>NumPy</li><li>SciPy</li><li>pandas</li></ul></div><div class="card"><h3>Web</h3><ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>React</li><li>Node.js</li></ul></div><div class="card"><h3>DevOps &amp; Practice</h3><ul class="tags"><li>CI/CD</li><li>Bitbucket</li><li>Copado</li><li>Agile/Scrum</li></ul></div></div></section>
-<section id="education"><h2>Education &amp; Certifications</h2>
+<section id="education"><h2>Education</h2>
 <h3>MS, Computer Science · University of Georgia</h3><p class="meta">Aug 2024 – Dec 2026</p>
 <h3>BE, Electronics and Communication Engineering · R M K College of Engineering and Technology</h3><p class="meta">Sep 2018 – May 2022</p>
-<p>Salesforce Certified Platform Developer I · Introduction to Large Language Models · Introduction to Data Science in Python · Programming for Everybody</p></section>
+</section>
 <section id="contact"><h2>Contact</h2><p>Hiring for software, AI or Salesforce roles? Write to <a href="mailto:sravya7822@gmail.com">sravya7822@gmail.com</a>.</p></section>
 </main>
 <footer><div class="wrap">© 2026 Venkata Sravya Maram</div></footer>
+<script>
+const r=document.documentElement;
+let t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+try{t=localStorage.getItem('theme')||t}catch(e){}
+r.dataset.theme=t;
+document.getElementById('theme').onclick=()=>{const d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('theme',d)}catch(e){}};
+fetch('resume.pdf',{method:'HEAD'}).then(x=>{if(x.ok)document.getElementById('resume').hidden=false}).catch(()=>{});
+</script>
 </body>
 </html>
