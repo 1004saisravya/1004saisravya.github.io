@@ -1,0 +1,53 @@
+/* COLORS: change only these lines to try another palette */
+:root {
+  --bg: #F8FAFC;
+  --panel: #0F172A;
+  --panel-text: #F1F5F9;
+  --text: #1E293B;
+  --muted: #526075;
+  --accent: #0F766E;
+  --on-accent: #FFFFFF;
+  --highlight: #5EEAD4;   /* accent used on the dark sidebar */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+
+aside { position: fixed; top: 0; bottom: 0; left: 0; width: 320px; padding: 48px 32px; overflow-y: auto;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+        background: var(--panel); color: var(--panel-text); }
+h1 { font-size: 2rem; line-height: 1.2; }
+.role { margin-top: 12px; }
+.status { margin-top: 16px; color: var(--highlight); }
+nav { display: flex; flex-direction: column; gap: 8px; }
+aside a { color: var(--panel-text); text-decoration: none; }
+aside a:hover, nav a.active { color: var(--highlight); }
+.links { display: flex; gap: 20px; }
+
+main { margin-left: 320px; padding: 24px 64px; max-width: 1080px; }
+section { padding: 48px 0; }
+h2 { font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 24px; }
+h3 { font-size: 1.1rem; line-height: 1.4; }
+.date { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+
+.timeline { border-left: 2px solid var(--accent); }
+.timeline article { position: relative; padding: 0 0 32px 24px; }
+.timeline article::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+
+.project { display: block; padding: 20px 0; border-bottom: 1px solid #94A3B855; color: inherit; text-decoration: none; transition: padding .2s; }
+.project:hover { padding-left: 12px; }
+.project:hover h3 { color: var(--accent); }
+
+dl { display: grid; grid-template-columns: 130px 1fr; gap: 12px 16px; }
+dt { font-weight: 600; }
+ul { margin: 16px 0 0 20px; }
+.button { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 6px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+
+/* PHONE and TABLET */
+@media (max-width: 860px) {
+  aside { position: static; width: auto; padding: 32px 24px; }
+  nav { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+  main { margin-left: 0; padding: 0 24px; }
+  dl { grid-template-columns: 1fr; gap: 4px; }
+}
